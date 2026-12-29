@@ -28,7 +28,8 @@ const PLAY_STORE_URL = process.env.NEXT_PUBLIC_PLAY_STORE_URL ?? GOOGLE_PLAY_URL
 type ChallengePageProps = {
   params: Promise<{ code: string }>;
   // `k=volta`: convite «Ir com alguém» (uma volta juntos, nunca «desafio»).
-  searchParams: Promise<{ k?: string | string[] }>;
+  // `l`: the language the sender uses in the app (`cardLanguage`).
+  searchParams: Promise<{ k?: string | string[]; l?: string | string[] }>;
 };
 
 // Android: pass the invite through the Play install referrer so the app can read
@@ -59,21 +60,30 @@ function androidOpenAppUrl(playUrl: string) {
 async function resolveInvite({ params, searchParams }: ChallengePageProps) {
   const { code: rawCode } = await params;
   const code = rawCode.trim();
-  const together = (await searchParams).k === "volta";
+  const { k, l } = await searchParams;
+  const together = k === "volta";
   const validCode = isValidInviteCode(code);
   const preview = validCode ? await fetchInvitePreview(code) : null;
   const requestHeaders = await headers();
   // The page depends on who opens it, so it is never stored: reading the
   // request makes Next answer with `private, no-store`.
   const locale = readerLanguage(requestHeaders.get("accept-language"));
-  return { code, together, validCode, preview, locale, userAgent: requestHeaders.get("user-agent") ?? "" };
+  // The browser tab speaks the reader's language; the card, the sender's.
+  const cardLocale = cardLanguage(preview, l);
+  return {
+    code,
+    together,
+    validCode,
+    preview,
+    locale,
+    cardLocale,
+    userAgent: requestHeaders.get("user-agent") ?? "",
+  };
 }
 
 export async function generateMetadata(props: ChallengePageProps): Promise<Metadata> {
-  const { code, together, validCode, preview, locale } = await resolveInvite(props);
+  const { code, together, validCode, preview, locale, cardLocale } = await resolveInvite(props);
   const texts = inviteTexts[locale];
-  // The browser tab speaks the reader's language; the card, the inviter's.
-  const cardLocale = cardLanguage(preview);
   const card = inviteCard(preview, together, cardLocale);
   // The language is part of the image's address: whoever stores it can never
   // hand it out in another one.

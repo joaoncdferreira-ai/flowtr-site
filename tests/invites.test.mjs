@@ -68,6 +68,18 @@ test("the card follows who invites, Portuguese while nobody says", () => {
   assert.equal(cardLanguage(null), "pt");
 });
 
+test("the card speaks the language the link says its sender uses", () => {
+  assert.equal(cardLanguage(null, "en"), "en");
+  assert.equal(cardLanguage(invite(), "es"), "es");
+  // What the server knows may be old: the link was written just now.
+  assert.equal(cardLanguage(invite({ language: "en" }), "pt-BR"), "pt");
+  // Not one of ours, or not a single value: as if the link didn't say.
+  for (const odd of ["nl", "", undefined, ["en", "es"]]) {
+    assert.equal(cardLanguage(invite({ language: "en" }), odd), "en");
+    assert.equal(cardLanguage(invite(), odd), "pt");
+  }
+});
+
 test("every card says what it is in English, and it comes first", () => {
   for (const kind of KINDS) {
     for (const firstName of ["Ana", ""]) {

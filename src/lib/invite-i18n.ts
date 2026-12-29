@@ -6,9 +6,9 @@
 // Two languages are at play:
 // - the page follows the phone of whoever opens it (`readerLanguage`);
 // - the card is drawn once, when the link is sent, and everybody in the chat
-//   sees that same card. No request says who will read it, so it follows the
-//   person or team who invites (`cardLanguage`) and, when that is not English,
-//   says what it is in English too.
+//   sees that same card. No request says who will read it, so it follows
+//   whoever invites (`cardLanguage`) and, when that is not English, says what
+//   it is in English too.
 
 import type { InvitePreview } from "@/lib/invite-preview";
 import type { Locale } from "@/lib/site-i18n";
@@ -43,11 +43,16 @@ export function readerLanguage(acceptLanguage: string | null | undefined): Local
 }
 
 /**
- * The card's language: the one the person or team who invites uses in the
- * app. Portuguese while the server doesn't say (as every card was until now).
+ * The card's language: the one whoever sent the link uses in the app, which
+ * the link itself says (`?l=`, from 1.0.14 on). Links of older versions don't:
+ * then it is the one the server knows for the person or team, which it only
+ * learns from phones with notifications on, and Portuguese failing that.
  */
-export function cardLanguage(preview: { language: Locale | null } | null): Locale {
-  return preview?.language ?? "pt";
+export function cardLanguage(
+  preview: { language: Locale | null } | null,
+  sender?: unknown,
+): Locale {
+  return siteLanguage(sender) ?? preview?.language ?? "pt";
 }
 
 export type InviteTexts = {

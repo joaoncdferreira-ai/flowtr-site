@@ -16,7 +16,8 @@ import { localeInfo, localePath } from "@/lib/site-i18n";
 import { APP_STORE_URL, GOOGLE_PLAY_URL } from "@/lib/store-links";
 import { fetchTeamPreview, normalizeTeamCode } from "@/lib/team-preview";
 
-// Team invites (Equipas): flowtr.app/e/<code>[?r=<inviter>]. With the app
+// Team invites (Equipas): flowtr.app/e/<code>[?r=<inviter>][&l=<language the
+// sender uses in the app, see `cardLanguage`>]. With the app
 // installed the link opens it directly (universal link / app link); here we
 // show the team and send people to the app or to the store.
 
@@ -27,7 +28,7 @@ const PLAY_STORE_URL = process.env.NEXT_PUBLIC_PLAY_STORE_URL ?? GOOGLE_PLAY_URL
 
 type TeamPageProps = {
   params: Promise<{ code: string }>;
-  searchParams: Promise<{ r?: string | string[] }>;
+  searchParams: Promise<{ r?: string | string[]; l?: string | string[] }>;
 };
 
 // Android: the team code travels in the Play install referrer, so the app
@@ -48,14 +49,23 @@ function androidIntentUrl(code: string, playUrl: string) {
 async function resolveTeam({ params, searchParams }: TeamPageProps) {
   const { code: raw } = await params;
   const code = normalizeTeamCode(decodeURIComponent(raw));
-  const r = (await searchParams).r;
+  const { r, l } = await searchParams;
   const inviter = typeof r === "string" && /^[A-Za-z0-9_-]{1,128}$/.test(r) ? r : null;
   const preview = code ? await fetchTeamPreview(code) : null;
   const requestHeaders = await headers();
   // The page depends on who opens it, so it is never stored: reading the
   // request makes Next answer with `private, no-store`.
   const locale = readerLanguage(requestHeaders.get("accept-language"));
-  return { code, inviter, preview, locale, userAgent: requestHeaders.get("user-agent") ?? "" };
+  // The browser tab speaks the reader's language; the card, the sender's.
+  const cardLocale = cardLanguage(preview, l);
+  return {
+    code,
+    inviter,
+    preview,
+    locale,
+    cardLocale,
+    userAgent: requestHeaders.get("user-agent") ?? "",
+  };
 }
 
 /** «Clube de corrida · 26 membros»: lines break only after a «·». */
@@ -64,10 +74,8 @@ function unbroken(facts: string) {
 }
 
 export async function generateMetadata(props: TeamPageProps): Promise<Metadata> {
-  const { code, preview, locale } = await resolveTeam(props);
+  const { code, preview, locale, cardLocale } = await resolveTeam(props);
   const texts = inviteTexts[locale];
-  // The browser tab speaks the reader's language; the card, the team's.
-  const cardLocale = cardLanguage(preview);
   const card = teamCard(preview, cardLocale);
   return {
     title: { absolute: code ? teamTitle(preview, locale) : texts.invalidTitle },
