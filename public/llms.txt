@@ -17,7 +17,7 @@ Flowtr (em português: «Flowtr — jogo de corrida de conquista de território�
 - Sentinels: virtual rivals created by Flowtr in zones of Lisbon, always labelled as virtual, never presented as real people.
 - Where: the map is worldwide; Flowtr was made in Lisbon, Portugal.
 - Strava: Flowtr is a game, not an activity log. Runs exported as GPX (e.g. from Strava) can be imported into your personal history but do not claim territory.
-- Privacy: other players do not see your full route; shared images and videos hide the first and last 200 m.
+- Privacy: other players do not see your full route in the app. Images and videos you share show the whole route, from where you started to where you finished; “Hide start and finish” is optional, off by default, and hides up to 10% of the route at each end of a run. A shared conquest always shows the complete loop.
 
 ## Download
 

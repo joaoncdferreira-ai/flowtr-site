@@ -260,7 +260,7 @@ export const siteCopy = {
         {
           question: "O meu percurso fica público?",
           answer:
-            "O mapa partilhado mostra os territórios conquistados, a tua alcunha, cor e foto de perfil. O percurso completo não é mostrado aos outros jogadores. Só criamos um vídeo público da corrida se escolheres partilhá-lo, e as imagens e vídeos partilhados escondem os primeiros e os últimos 200 m do percurso.",
+            "O mapa partilhado mostra os territórios conquistados, a tua alcunha, cor e foto de perfil. O percurso completo não é mostrado aos outros jogadores. Só criamos um vídeo público da corrida se escolheres partilhá-lo. As imagens e os vídeos que partilhas mostram o percurso inteiro, desde onde começaste até onde acabaste. Se preferires, liga «Esconder início e fim» antes de partilhar: esconde até 10% do percurso em cada ponta. Numa conquista vê-se sempre o circuito completo, e essa opção não aparece.",
         },
         {
           question: "Quem são as Sentinelas?",
@@ -545,7 +545,7 @@ export const siteCopy = {
         {
           question: "Is my route public?",
           answer:
-            "The shared map shows claimed territories, your nickname, colour and profile picture. Other players do not see the full route. A public run video is created only when you choose to share it, and shared images and videos hide the first and last 200 m of the route.",
+            "The shared map shows claimed territories, your nickname, colour and profile picture. Other players do not see the full route. A public run video is created only when you choose to share it. The images and videos you share show the whole route, from where you started to where you finished. If you prefer, turn on “Hide start and finish” before sharing: it hides up to 10% of the route at each end. A claimed territory always shows the complete loop, and that option isn't offered.",
         },
         {
           question: "Who are the Sentinels?",
@@ -830,7 +830,7 @@ export const siteCopy = {
         {
           question: "¿Mi recorrido es público?",
           answer:
-            "El mapa compartido muestra los territorios conquistados, tu apodo, color y foto de perfil. Los demás jugadores no ven el recorrido completo. Solo creamos un vídeo público si decides compartirlo, y las imágenes y vídeos compartidos ocultan los primeros y los últimos 200 m del recorrido.",
+            "El mapa compartido muestra los territorios conquistados, tu apodo, color y foto de perfil. Los demás jugadores no ven el recorrido completo. Solo creamos un vídeo público si decides compartirlo. Las imágenes y los vídeos que compartes muestran el recorrido entero, desde donde empezaste hasta donde terminaste. Si lo prefieres, activa «Ocultar inicio y final» antes de compartir: oculta hasta el 10% del recorrido en cada extremo. En una conquista siempre se ve el circuito completo, y esa opción no aparece.",
         },
         {
           question: "¿Quiénes son los Centinelas?",
