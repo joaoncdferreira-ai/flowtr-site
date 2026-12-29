@@ -7,7 +7,7 @@ type PrivacyLocale = Exclude<Locale, "pt">;
 const copy = {
   en: {
     title: "Privacy Policy",
-    updated: "Last updated: July 28, 2026",
+    updated: "Last updated: December 29, 2026",
     intro:
       "Flowtr is a fitness game where you run in the real world to claim territory on a shared map. Location is central to the product, so this policy explains plainly what we collect, why we collect it and what other players can see.",
     controllerTitle: "Who is responsible",
@@ -39,7 +39,7 @@ const copy = {
       "The website uses Vercel for hosting, aggregate technical metrics and performance monitoring. We do not use advertising cookies or PostHog on the site. If you join the launch list, Resend stores your email so we can send essential availability updates. You can ask us to remove it at any time.",
     processorsTitle: "Service providers",
     processors:
-      "We use Google Firebase for accounts, backend, notifications, crash reporting and analytics; PostHog EU Cloud for product analytics and masked session replay; Mapbox for maps; AWS Lambda and S3 for run-video generation; Cloudinary for profile photos; OpenStreetMap Foundation Nominatim for reverse geocoding; Google and Apple for sign-in; and Vercel and Resend for the website and launch list. Providers process data for us under data-protection terms. Transfers outside the EU rely on applicable safeguards, including European Commission standard contractual clauses where required.",
+      "We use Google Firebase for accounts, backend, notifications, crash reporting and analytics; PostHog EU Cloud for product analytics and masked session replay; Mapbox for maps and for the area name you type to find a loop; AWS Lambda and S3 for run-video generation; Cloudinary for profile photos; OpenStreetMap Foundation Nominatim for reverse geocoding; Google and Apple for sign-in; and Vercel and Resend for the website and launch list. Providers process data for us under data-protection terms. Transfers outside the EU rely on applicable safeguards, including European Commission standard contractual clauses where required.",
     retentionTitle: "Retention and deletion",
     retention: [
       "We keep account, run and territory data while your account is active. Product analytics are kept for up to 12 months; masked session replays for up to 30 days; crash reports for up to 90 days; launch-list emails until you unsubscribe or ask for deletion. Run videos remain available until they are automatically removed or you request removal.",
@@ -58,7 +58,7 @@ const copy = {
   },
   es: {
     title: "Política de Privacidad",
-    updated: "Última actualización: 28 de julio de 2026",
+    updated: "Última actualización: 29 de diciembre de 2026",
     intro:
       "Flowtr es un juego de fitness en el que corres en el mundo real para conquistar territorio en un mapa compartido. La ubicación es esencial para el producto, por eso esta política explica claramente qué recopilamos, por qué y qué pueden ver otros jugadores.",
     controllerTitle: "Quién es responsable",
@@ -90,7 +90,7 @@ const copy = {
       "El sitio web utiliza Vercel para el alojamiento, métricas técnicas agregadas y control del rendimiento. No utilizamos cookies publicitarias ni PostHog en el sitio. Si te apuntas a la lista de lanzamiento, Resend guarda tu email para enviarte avisos esenciales sobre la disponibilidad. Puedes pedirnos que lo eliminemos en cualquier momento.",
     processorsTitle: "Proveedores de servicios",
     processors:
-      "Utilizamos Google Firebase para cuentas, backend, notificaciones, informes de errores y datos analíticos; PostHog EU Cloud para analítica de producto y grabaciones de sesión ocultas; Mapbox para los mapas; AWS Lambda y S3 para generar vídeos de carreras; Cloudinary para fotos de perfil; Nominatim de OpenStreetMap Foundation para geocodificación inversa; Google y Apple para iniciar sesión; y Vercel y Resend para el sitio y la lista de lanzamiento. Los proveedores tratan datos por cuenta nuestra con obligaciones de protección de datos. Las transferencias fuera de la UE se basan en garantías aplicables, incluidas las cláusulas contractuales tipo de la Comisión Europea cuando sea necesario.",
+      "Utilizamos Google Firebase para cuentas, backend, notificaciones, informes de errores y datos analíticos; PostHog EU Cloud para analítica de producto y grabaciones de sesión ocultas; Mapbox para los mapas y para el nombre de la zona que escribes para encontrar una vuelta; AWS Lambda y S3 para generar vídeos de carreras; Cloudinary para fotos de perfil; Nominatim de OpenStreetMap Foundation para geocodificación inversa; Google y Apple para iniciar sesión; y Vercel y Resend para el sitio y la lista de lanzamiento. Los proveedores tratan datos por cuenta nuestra con obligaciones de protección de datos. Las transferencias fuera de la UE se basan en garantías aplicables, incluidas las cláusulas contractuales tipo de la Comisión Europea cuando sea necesario.",
     retentionTitle: "Conservación y eliminación",
     retention: [
       "Conservamos los datos de cuenta, carreras y territorios mientras tu cuenta esté activa. Los datos analíticos del producto se conservan hasta 12 meses; las grabaciones de sesión ocultas hasta 30 días; los informes de errores hasta 90 días; y los emails de la lista hasta que te des de baja o solicites su eliminación. Los vídeos de carreras siguen disponibles hasta que se eliminan automáticamente o solicitas su retirada.",

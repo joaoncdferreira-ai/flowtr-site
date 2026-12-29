@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 };
 
 // Última revisão material da política. Atualizar a cada alteração de conteúdo.
-const LAST_UPDATED = "28 de julho de 2026";
-const LAST_UPDATED_EN = "July 28, 2026";
+const LAST_UPDATED = "29 de dezembro de 2026";
+const LAST_UPDATED_EN = "December 29, 2026";
 
 const PROCESSORS: Array<[service: string, purpose: string, data: string, region: string]> = [
   [
@@ -30,7 +30,7 @@ const PROCESSORS: Array<[service: string, purpose: string, data: string, region:
   [
     "Mapbox",
     "Mapas na app e no vídeo de partilha",
-    "Pedidos de mapa (coordenadas aproximadas do viewport), telemetria do SDK",
+    "Pedidos de mapa (coordenadas aproximadas do viewport), telemetria do SDK, o nome da zona que escreves para encontrar uma volta",
     "EUA",
   ],
   [
@@ -344,9 +344,10 @@ export default function PrivacyPage() {
             <p>
               <strong className="text-fg">Processors.</strong> Google Firebase
               (EU region — backend, auth, push, crash, analytics), PostHog (EU
-              cloud — analytics and masked session replay), Mapbox (US — maps),
-              AWS Lambda/S3 (EU Ireland — share-video rendering), Cloudinary
-              (profile photos), OpenStreetMap Foundation/Nominatim (EU — reverse
+              cloud — analytics and masked session replay), Mapbox (US — maps,
+              and the area name you type to find a loop), AWS Lambda/S3 (EU
+              Ireland — share-video rendering), Cloudinary (profile photos),
+              OpenStreetMap Foundation/Nominatim (EU — reverse
               geocoding), Google Sign-In / Sign in with Apple (authentication),
               Vercel + Resend (website and transactional email). Transfers
               outside the EU rely on the European Commission&apos;s Standard
