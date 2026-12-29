@@ -13,6 +13,7 @@ npm install
 npm run dev      # http://localhost:3000
 npm run build    # production build
 npm run lint
+npm test         # languages and texts of the invite pages and cards
 ```
 
 ## Deploying to Vercel

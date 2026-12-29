@@ -229,6 +229,21 @@ body {
 }
 .btn-primary:active { transform: translateY(1px); }
 
+/* Long labels on a narrow phone («Download on the App Store»): tighter, and on
+   two lines if they must, so that the text never touches the button's edge. */
+@media (max-width: 420px) {
+  .btn-fit {
+    height: auto;
+    min-height: 56px;
+    padding: 10px 16px;
+    font-size: 15px;
+    line-height: 1.25;
+    letter-spacing: 0.03em;
+    white-space: normal;
+    text-wrap: balance;
+  }
+}
+
 .nav-launch-cta {
   display: none !important;
 }

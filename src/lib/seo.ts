@@ -13,7 +13,7 @@ export const OG_IMAGE = {
   height: 630,
 } as const;
 
-const ogLocale: Record<Locale, string> = {
+export const ogLocale: Record<Locale, string> = {
   pt: "pt_PT",
   en: "en_US",
   es: "es_ES",

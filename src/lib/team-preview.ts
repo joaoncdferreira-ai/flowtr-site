@@ -1,15 +1,19 @@
-// Server-only helpers for the team invite page (/e/[code]) and its link
-// preview. The data comes from the `teamInvitePreview` Cloud Function, which
-// only returns the team's public facts (name, kind, size, month place) and
-// never a member's name.
+// Server-only data for the team invite page (/e/[code]) and its link preview.
+// It comes from the `teamInvitePreview` Cloud Function, which only returns the
+// team's public facts (name, kind, size, month place, language) and never a
+// member's name. What is said with it lives in `invite-i18n.ts`.
 
 import { cache } from "react";
+import { siteLanguage } from "@/lib/invite-i18n";
+import type { Locale } from "@/lib/site-i18n";
 
 export type TeamPreview = {
   name: string;
   kind: "club" | "company";
   memberCount: number;
   monthRank: number | null;
+  /** The app language of who created the team; null when it isn't known. */
+  language: Locale | null;
   /** The code is unknown (the function answered 404). */
   missing?: boolean;
 };
@@ -17,9 +21,6 @@ export type TeamPreview = {
 const DEFAULT_PREVIEW_URL =
   "https://europe-west1-flowtr-bfa58.cloudfunctions.net/teamInvitePreview";
 const FETCH_TIMEOUT_MS = 2500;
-
-export const TEAM_PITCH =
-  "Na Flowtr, as tuas corridas e caminhadas contam para ti e para a tua equipa. Todos os meses ganha a equipa com mais km por pessoa.";
 
 /** Team codes: 6 characters, no 0/O/1/I/L. */
 export function normalizeTeamCode(raw: string): string | null {
@@ -40,7 +41,7 @@ export const fetchTeamPreview = cache(async (code: string): Promise<TeamPreview 
       next: { revalidate: 60 },
       signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
     });
-    if (res.status === 404) return { name: "", kind: "club", memberCount: 0, monthRank: null, missing: true };
+    if (res.status === 404) return { name: "", kind: "club", memberCount: 0, monthRank: null, language: null, missing: true };
     if (!res.ok) return null;
     const body = (await res.json()) as Record<string, unknown>;
     if (body?.ok !== true || typeof body.name !== "string") return null;
@@ -51,20 +52,9 @@ export const fetchTeamPreview = cache(async (code: string): Promise<TeamPreview 
       memberCount: typeof body.memberCount === "number" ? Math.max(0, Math.floor(body.memberCount)) : 0,
       monthRank:
         typeof body.monthRank === "number" && body.monthRank >= 1 ? Math.floor(body.monthRank) : null,
+      language: siteLanguage(body.language),
     };
   } catch {
     return null;
   }
 });
-
-const MONTHS = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto",
-  "setembro", "outubro", "novembro", "dezembro"];
-
-/** «Clube de corrida · 26 membros · 3.º em novembro» */
-export function teamFacts(p: TeamPreview, now = new Date()): string {
-  const kind = p.kind === "company" ? "Empresa" : "Clube de corrida";
-  const members = p.memberCount === 1 ? "1 membro" : `${p.memberCount} membros`;
-  const parts = [kind, members];
-  if (p.monthRank != null) parts.push(`${p.monthRank}.º em ${MONTHS[now.getUTCMonth()]}`);
-  return parts.join(" · ");
-}

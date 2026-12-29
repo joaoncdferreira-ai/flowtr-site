@@ -9,23 +9,29 @@ const localeFromPath = (pathname: string) => {
   return "pt-PT";
 };
 
-const skipLabels = {
+const skipLabels: Record<string, string> = {
   "pt-PT": "Saltar para o conteúdo",
   en: "Skip to content",
   es: "Saltar al contenido",
-} as const;
+};
 
-export function LocaleDocument() {
-  const pathname = usePathname();
-  const locale = localeFromPath(pathname);
-
+/** Declares the document's language and offers the skip link in it. */
+export function DocumentLanguage({ lang }: { lang: string }) {
   useEffect(() => {
-    document.documentElement.lang = locale;
-  }, [locale]);
+    document.documentElement.lang = lang;
+  }, [lang]);
 
   return (
     <a className="skip-link" href="#main-content">
-      {skipLabels[locale]}
+      {skipLabels[lang] ?? skipLabels.en}
     </a>
   );
+}
+
+export function LocaleDocument() {
+  const pathname = usePathname();
+  // Invite pages follow the reader's phone, not the path: each one renders
+  // its own <DocumentLanguage>.
+  if (/^\/[ce]\//.test(pathname)) return null;
+  return <DocumentLanguage lang={localeFromPath(pathname)} />;
 }

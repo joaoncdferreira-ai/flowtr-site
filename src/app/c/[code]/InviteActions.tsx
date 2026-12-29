@@ -1,3 +1,5 @@
+import type { InviteTexts } from "@/lib/invite-i18n";
+
 // Call-to-action block for the invite page. Server-rendered on purpose: the
 // copy of the invite link (and the Android fallback timer) must work even when
 // the visitor taps before the page's JavaScript bundle has loaded (hydration),
@@ -47,9 +49,7 @@ const INVITE_SCRIPT = `(function(){
   }, true);
 })();`;
 
-const COPY_NOTE = "O convite fica copiado. Depois de instalar, a Flowtr abre no convite.";
-
-type Props =
+type Props = { texts: InviteTexts } & (
   | {
       platform: "android";
       intentUrl: string;
@@ -67,25 +67,25 @@ type Props =
   | {
       platform: "desktop";
       stores: { label: string; href: string }[];
-    };
+    }
+);
 
 export function InviteActions(props: Props) {
+  const { texts } = props;
   if (props.platform === "android") {
     return (
       <div className="mt-8 flex flex-col items-center">
         <script dangerouslySetInnerHTML={{ __html: INVITE_SCRIPT }} />
         <a
-          className="btn btn-primary w-full sm:w-auto sm:min-w-80"
+          className="btn btn-primary btn-fit w-full sm:w-auto sm:min-w-80"
           href={props.intentUrl}
           data-copy-invite={props.inviteUrl}
           data-fallback-url={props.playUrl}
         >
-          {props.acceptLabel ?? "Aceitar o convite"}
+          {props.acceptLabel ?? texts.acceptInvite}
         </a>
-        <p className="mt-3 text-sm leading-6 text-fg-muted">
-          Abre a Flowtr. Se ainda não a tens, segue para o Google Play.
-        </p>
-        <p className="mt-2 text-sm leading-6 text-fg-muted">{COPY_NOTE}</p>
+        <p className="mt-3 text-sm leading-6 text-fg-muted">{texts.acceptHint}</p>
+        <p className="mt-2 text-sm leading-6 text-fg-muted">{texts.copied}</p>
       </div>
     );
   }
@@ -95,33 +95,33 @@ export function InviteActions(props: Props) {
       <div className="mt-8 flex flex-col items-center">
         <script dangerouslySetInnerHTML={{ __html: INVITE_SCRIPT }} />
         <a
-          className="btn btn-primary w-full sm:w-auto sm:min-w-80"
+          className="btn btn-primary btn-fit w-full sm:w-auto sm:min-w-80"
           href={props.appStoreUrl}
           data-copy-invite={props.inviteUrl}
         >
-          Descarregar na App Store
+          {texts.appStore}
         </a>
         <a
           className="mt-3 text-sm leading-6 text-fg-muted underline underline-offset-4 hover:text-coral"
           href={props.appUrl}
         >
-          {props.openLabel ?? "Já tens a Flowtr? Abrir o convite"}
+          {props.openLabel ?? texts.openInvite}
         </a>
-        <p className="mt-2 text-sm leading-6 text-fg-muted">{COPY_NOTE}</p>
+        <p className="mt-2 text-sm leading-6 text-fg-muted">{texts.copied}</p>
       </div>
     );
   }
 
   return (
     <div className="mt-8 flex flex-col items-center">
-      <div className="flex w-full flex-col gap-3 sm:flex-row sm:justify-center">
+      <div className="flex w-full flex-col gap-3 sm:w-auto sm:min-w-80">
         {props.stores.map((s) => (
-          <a key={s.href} className="btn btn-ghost" href={s.href}>
+          <a key={s.href} className="btn btn-ghost btn-fit" href={s.href}>
             {s.label}
           </a>
         ))}
       </div>
-      <p className="mt-4 text-sm leading-6 text-fg-muted">Abre este link no telemóvel.</p>
+      <p className="mt-4 text-sm leading-6 text-fg-muted">{texts.onPhone}</p>
     </div>
   );
 }
