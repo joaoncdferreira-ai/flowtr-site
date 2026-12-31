@@ -11,8 +11,12 @@ export const localeInfo: Record<
   es: { label: "ES", htmlLang: "es", path: "/es" },
 };
 
+/** The addresses that are a word, in English; Portuguese and Spanish share theirs. */
+const englishSuffix: Record<string, string> = { "/clubes": "/clubs" };
+
 export function localePath(locale: Locale, suffix = "") {
-  return `${localeInfo[locale].path}${suffix}` || "/";
+  const own = locale === "en" ? (englishSuffix[suffix] ?? suffix) : suffix;
+  return `${localeInfo[locale].path}${own}` || "/";
 }
 
 export const siteCopy = {
@@ -23,6 +27,7 @@ export const siteCopy = {
       how: "Como se joga",
       action: "Em ação",
       faq: "FAQ",
+      clubs: "Clubes",
       notify: "Descarregar",
     },
     hero: {
@@ -311,6 +316,7 @@ export const siteCopy = {
       how: "How it works",
       action: "In action",
       faq: "FAQ",
+      clubs: "Clubs",
       notify: "Download",
     },
     hero: {
@@ -596,6 +602,7 @@ export const siteCopy = {
       how: "Cómo se juega",
       action: "En acción",
       faq: "FAQ",
+      clubs: "Clubes",
       notify: "Descargar",
     },
     hero: {

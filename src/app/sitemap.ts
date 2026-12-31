@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const routes = [
     { suffix: "", changeFrequency: "weekly" as const, priority: 1 },
+    { suffix: "/clubes", changeFrequency: "monthly" as const, priority: 0.9 },
     { suffix: "/lisboa", changeFrequency: "monthly" as const, priority: 0.8 },
     ...competitorSlugs.map((slug) => ({
       suffix: `/vs/${slug}`,

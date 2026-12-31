@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { SiteCopy, Locale } from "@/lib/site-i18n";
+import { localePath, type SiteCopy, type Locale } from "@/lib/site-i18n";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { Logo } from "./Logo";
 
@@ -35,11 +35,12 @@ export function Nav({
         <span className="font-display text-lg tracking-[0.18em] text-white">FLOWTR</span>
       </a>
 
-      <nav className="hidden md:flex items-center gap-8 font-medium text-sm text-[color:var(--color-fg-muted)]">
-        <a href="#o-que-e" className="hover:text-white transition-colors">{copy.what}</a>
+      <nav className="hidden md:flex items-center gap-5 whitespace-nowrap lg:gap-8 font-medium text-sm text-[color:var(--color-fg-muted)]">
+        <a href="#o-que-e" className="hidden hover:text-white transition-colors lg:inline">{copy.what}</a>
         <a href="#como-joga" className="hover:text-white transition-colors">{copy.how}</a>
         <a href="#em-accao" className="hover:text-white transition-colors">{copy.action}</a>
         <a href="#faq" className="hover:text-white transition-colors">{copy.faq}</a>
+        <a href={localePath(locale, "/clubes")} className="hover:text-white transition-colors">{copy.clubs}</a>
       </nav>
 
       <div className="flex items-center gap-2">

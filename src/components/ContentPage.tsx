@@ -3,6 +3,7 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Logo } from "@/components/Logo";
 import { localeInfo, localePath, siteCopy, type Locale } from "@/lib/site-i18n";
 import { APP_STORE_URL, GOOGLE_PLAY_URL } from "@/lib/store-links";
+import { clubsCopy } from "@/lib/clubs-i18n";
 import { competitorSlugs, competitorNames } from "@/lib/comparisons";
 
 const shellCopy = {
@@ -29,21 +30,29 @@ const shellCopy = {
   },
 } as const;
 
-export function StoreButtons({ locale }: { locale: Locale }) {
+export function StoreButtons({
+  locale,
+  googlePlay = GOOGLE_PLAY_URL,
+  appStore = APP_STORE_URL,
+}: {
+  locale: Locale;
+  googlePlay?: string;
+  appStore?: string;
+}) {
   const hero = siteCopy[locale].hero;
   return (
     <div className="flex flex-wrap gap-3">
       <a
-        href={GOOGLE_PLAY_URL}
-        className="btn btn-primary !h-12 !px-4 !text-[13px] min-[420px]:!px-7 min-[420px]:!text-sm"
+        href={googlePlay}
+        className="btn btn-primary btn-fit !h-12 !px-4 !text-[13px] min-[420px]:!px-7 min-[420px]:!text-sm"
         target="_blank"
         rel="noreferrer"
       >
         {hero.primary}
       </a>
       <a
-        href={APP_STORE_URL}
-        className="btn btn-primary !h-12 !px-4 !text-[13px] min-[420px]:!px-7 min-[420px]:!text-sm"
+        href={appStore}
+        className="btn btn-primary btn-fit !h-12 !px-4 !text-[13px] min-[420px]:!px-7 min-[420px]:!text-sm"
         target="_blank"
         rel="noreferrer"
       >
@@ -79,6 +88,8 @@ export function ContentPage({
   eyebrow,
   title,
   intro,
+  buttons = <StoreButtons locale={locale} />,
+  buttonsLater,
   children,
 }: {
   locale: Locale;
@@ -86,12 +97,16 @@ export function ContentPage({
   eyebrow: string;
   title: string;
   intro: React.ReactNode;
+  buttons?: React.ReactNode;
+  /** For the end of the page, when they aren't the ones of the top. */
+  buttonsLater?: React.ReactNode;
   children: React.ReactNode;
 }) {
   const copy = shellCopy[locale];
   const footer = siteCopy[locale].footer;
   const related = [
     { href: localePath(locale), label: copy.home },
+    { href: localePath(locale, "/clubes"), label: clubsCopy[locale].eyebrow },
     { href: localePath(locale, "/lisboa"), label: footer.lisbon },
     ...competitorSlugs.map((slug) => ({
       href: localePath(locale, `/vs/${slug}`),
@@ -120,24 +135,20 @@ export function ContentPage({
         </div>
 
         <p className="font-display mt-10 text-sm text-coral">{eyebrow}</p>
-        <h1 className="font-display mt-3 text-3xl leading-tight sm:text-5xl">
+        <h1 className="font-display mt-3 text-balance text-3xl leading-tight sm:text-5xl">
           {title}
         </h1>
         <div className="mt-5 max-w-2xl space-y-4 text-base leading-7 text-fg-muted sm:text-lg">
           {intro}
         </div>
-        <div className="mt-7">
-          <StoreButtons locale={locale} />
-        </div>
+        <div className="mt-7">{buttons}</div>
 
         {children}
 
         <section className="mt-12 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6">
           <h2 className="font-display text-xl text-white">{copy.download}</h2>
           <p className="mt-2 leading-7 text-fg-muted">{copy.downloadBody}</p>
-          <div className="mt-5">
-            <StoreButtons locale={locale} />
-          </div>
+          <div className="mt-5">{buttonsLater ?? buttons}</div>
         </section>
 
         <nav className="mt-10 border-t border-border pt-8" aria-label={copy.more}>

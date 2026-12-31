@@ -1,3 +1,4 @@
+import { ClubsInvite } from "@/components/ClubsInvite";
 import { EmBreve } from "@/components/EmBreve";
 import { FAQ } from "@/components/FAQ";
 import { Footer } from "@/components/Footer";
@@ -31,6 +32,7 @@ export function LandingPage({ locale }: { locale: Locale }) {
           <Gallery copy={copy.gallery} />
           <Technology copy={copy.technology} />
           <EmBreve copy={copy.retention} />
+          <ClubsInvite locale={locale} />
           <FAQ copy={copy.faq} />
           <Waitlist copy={copy.waitlist} />
         </main>

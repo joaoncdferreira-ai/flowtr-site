@@ -13,7 +13,7 @@ npm install
 npm run dev      # http://localhost:3000
 npm run build    # production build
 npm run lint
-npm test         # languages and texts of the invite pages and cards
+npm test         # what the site says of the game, in each language, and the QR codes
 ```
 
 ## Deploying to Vercel

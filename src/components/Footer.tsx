@@ -28,6 +28,9 @@ export function Footer({
           <a href="#como-joga" className="hover:text-white transition-colors">{copy.nav.how}</a>
           <a href="#em-accao" className="hover:text-white transition-colors">{copy.nav.action}</a>
           <a href="#faq" className="hover:text-white transition-colors">{copy.nav.faq}</a>
+          <a href={localePath(locale, "/clubes")} className="hover:text-white transition-colors">
+            {copy.nav.clubs}
+          </a>
           <a href={localePath(locale, "/lisboa")} className="hover:text-white transition-colors">
             {copy.footer.lisbon}
           </a>

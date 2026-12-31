@@ -14,6 +14,7 @@ Flowtr (em português: «Flowtr — jogo de corrida de conquista de território�
 - Activity modes: running, walking and cycling share the same map. The player chooses one before starting; in the global ranking, running counts 100% of the area, walking 60% and cycling 50%.
 - Rankings: world, country, city and friends; by week, month or all time; tabs for global score, area, territories and distance.
 - Social: follow friends, 1-vs-1 duels and group challenges of up to 50 people.
+- Teams: a running club creates its team in the app and shares a link or a QR code. Everyone's runs and walks (not cycling, not the treadmill) then count for them and for the team. The score is the sum of the 5 members who do the most that month; a team is ranked once 5 members have run or walked that month, and the ranking starts again every month. Teammates who close the same loop within 3 hours each keep their own territory.
 - Sentinels: virtual rivals created by Flowtr in zones of Lisbon, always labelled as virtual, never presented as real people.
 - Where: the map is worldwide; Flowtr was made in Lisbon, Portugal.
 - Strava: Flowtr is a game, not an activity log. Runs exported as GPX (e.g. from Strava) can be imported into your personal history but do not claim territory.
@@ -29,6 +30,7 @@ Flowtr (em português: «Flowtr — jogo de corrida de conquista de território�
 - Home (PT): https://flowtr.app
 - Home (EN): https://flowtr.app/en
 - Home (ES): https://flowtr.app/es
+- For running clubs: https://flowtr.app/en/clubs (PT: https://flowtr.app/clubes, ES: https://flowtr.app/es/clubes)
 - Running and claiming territory in Lisbon: https://flowtr.app/lisboa (EN: https://flowtr.app/en/lisboa, ES: https://flowtr.app/es/lisboa)
 - Flowtr vs INTVL: https://flowtr.app/en/vs/intvl
 - Flowtr vs KYRO: https://flowtr.app/en/vs/kyro
@@ -41,3 +43,4 @@ Flowtr (em português: «Flowtr — jogo de corrida de conquista de território�
 ## Contact
 
 - Email: flowtrinfo@gmail.com
+- Running clubs: info@flowtr.app

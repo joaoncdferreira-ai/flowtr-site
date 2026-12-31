@@ -1,6 +1,14 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // The page for running clubs has one address in each language (localePath).
+  async redirects() {
+    return [
+      { source: "/clubs", destination: "/en/clubs", permanent: false },
+      { source: "/en/clubes", destination: "/en/clubs", permanent: false },
+      { source: "/es/clubs", destination: "/es/clubes", permanent: false },
+    ];
+  },
   async headers() {
     return [
       {
