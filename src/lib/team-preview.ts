@@ -1,7 +1,7 @@
 // Server-only data for the team invite page (/e/[code]) and its link preview.
 // It comes from the `teamInvitePreview` Cloud Function, which only returns the
-// team's public facts (name, kind, size, month place, language) and never a
-// member's name. What is said with it lives in `invite-i18n.ts`.
+// team's public facts (name, kind, size, month place, picture, language) and never
+// a member's name. What is said with it lives in `invite-i18n.ts`.
 
 import { cache } from "react";
 import { siteLanguage } from "@/lib/invite-i18n";
@@ -12,6 +12,8 @@ export type TeamPreview = {
   kind: "club" | "company";
   memberCount: number;
   monthRank: number | null;
+  /** Where the app keeps the team's picture; only `team-picture.ts` goes there. */
+  imageUrl: string | null;
   /** The app language of who created the team; null when it isn't known. */
   language: Locale | null;
   /** The code is unknown (the function answered 404). */
@@ -41,7 +43,7 @@ export const fetchTeamPreview = cache(async (code: string): Promise<TeamPreview 
       next: { revalidate: 60 },
       signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
     });
-    if (res.status === 404) return { name: "", kind: "club", memberCount: 0, monthRank: null, language: null, missing: true };
+    if (res.status === 404) return { name: "", kind: "club", memberCount: 0, monthRank: null, imageUrl: null, language: null, missing: true };
     if (!res.ok) return null;
     const body = (await res.json()) as Record<string, unknown>;
     if (body?.ok !== true || typeof body.name !== "string") return null;
@@ -52,6 +54,7 @@ export const fetchTeamPreview = cache(async (code: string): Promise<TeamPreview 
       memberCount: typeof body.memberCount === "number" ? Math.max(0, Math.floor(body.memberCount)) : 0,
       monthRank:
         typeof body.monthRank === "number" && body.monthRank >= 1 ? Math.floor(body.monthRank) : null,
+      imageUrl: typeof body.imageUrl === "string" ? body.imageUrl : null,
       language: siteLanguage(body.language),
     };
   } catch {

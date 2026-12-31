@@ -67,6 +67,8 @@ type Props = { texts: InviteTexts } & (
   | {
       platform: "desktop";
       stores: { label: string; href: string }[];
+      /** False next to a QR code, which says by itself what to do with the phone. */
+      hint?: boolean;
     }
 );
 
@@ -112,16 +114,22 @@ export function InviteActions(props: Props) {
     );
   }
 
+  // Next to a QR code the stores come second: smaller, side by side.
+  const beside = props.hint === false;
   return (
     <div className="mt-8 flex flex-col items-center">
-      <div className="flex w-full flex-col gap-3 sm:w-auto sm:min-w-80">
+      <div className={`flex w-full flex-col gap-3 sm:w-auto sm:min-w-80 ${beside ? "lg:flex-row" : ""}`}>
         {props.stores.map((s) => (
-          <a key={s.href} className="btn btn-ghost btn-fit" href={s.href}>
+          <a
+            key={s.href}
+            className={`btn btn-ghost btn-fit ${beside ? "lg:!h-11 lg:!px-4 lg:!text-[11px] xl:!text-xs" : ""}`}
+            href={s.href}
+          >
             {s.label}
           </a>
         ))}
       </div>
-      <p className="mt-4 text-sm leading-6 text-fg-muted">{texts.onPhone}</p>
+      {beside ? null : <p className="mt-4 text-sm leading-6 text-fg-muted">{texts.onPhone}</p>}
     </div>
   );
 }

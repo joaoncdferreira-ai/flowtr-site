@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Russo_One, Chakra_Petch } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import { LocaleDocument } from "@/components/LocaleDocument";
+import { SiteAnalytics } from "@/components/SiteAnalytics";
 import { brandTitle, OG_IMAGE, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
@@ -85,8 +84,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <LocaleDocument />
         {children}
-        <Analytics />
-        <SpeedInsights />
+        <SiteAnalytics />
         {/* Reveal-on-scroll. Plain JS, no framework dependency: runs as
             soon as the script is parsed, observes all [data-reveal] nodes
             (including those added later) and flips data-revealed when

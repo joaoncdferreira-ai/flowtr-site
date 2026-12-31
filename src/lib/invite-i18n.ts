@@ -77,6 +77,7 @@ export type InviteTexts = {
   openTeam: string;
   missingTeam: string;
   teamCode: string;
+  scanTeam: string;
   meetFlowtr: string;
   invitePitch: string;
   imagePitch: string;
@@ -106,6 +107,7 @@ export const inviteTexts: Record<Locale, InviteTexts> = {
     openTeam: "Já tens a Flowtr? Entrar na equipa",
     missingTeam: "Esta equipa já não existe.",
     teamCode: "Código da equipa:",
+    scanTeam: "Aponta a câmara do telemóvel para entrares na equipa.",
     meetFlowtr: "Conhecer a Flowtr",
     invitePitch:
       "A Flowtr é um jogo no mapa real: corres, caminhas ou pedalas e conquistas território.",
@@ -135,6 +137,7 @@ export const inviteTexts: Record<Locale, InviteTexts> = {
     openTeam: "Already have Flowtr? Join the team",
     missingTeam: "This team no longer exists.",
     teamCode: "Team code:",
+    scanTeam: "Point your phone's camera here to join the team.",
     meetFlowtr: "Discover Flowtr",
     invitePitch:
       "Flowtr is a game played on the real map: run, walk or ride and conquer territory.",
@@ -164,6 +167,7 @@ export const inviteTexts: Record<Locale, InviteTexts> = {
     openTeam: "¿Ya tienes Flowtr? Unirme al equipo",
     missingTeam: "Este equipo ya no existe.",
     teamCode: "Código del equipo:",
+    scanTeam: "Apunta aquí con la cámara del móvil para unirte al equipo.",
     meetFlowtr: "Conocer Flowtr",
     invitePitch:
       "Flowtr es un juego en el mapa real: corres, caminas o pedaleas y conquistas territorio.",
