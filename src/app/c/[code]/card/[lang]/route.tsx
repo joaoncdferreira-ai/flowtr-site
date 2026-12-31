@@ -2,6 +2,7 @@ import { ImageResponse } from "next/og";
 import type { NextRequest } from "next/server";
 import { inviteCopy, inviteTexts, meetingTime } from "@/lib/invite-i18n";
 import { fetchInvitePreview, isValidInviteCode } from "@/lib/invite-preview";
+import { CARD_MS } from "@/lib/patience";
 import { locales } from "@/lib/site-i18n";
 
 // The picture of an invite's link card: /c/<code>/card/<pt|en|es>. The
@@ -19,7 +20,7 @@ export async function GET(request: NextRequest, { params }: ImageProps) {
   if (!locale || !isValidInviteCode(code)) {
     return new Response(null, { status: 404 });
   }
-  const preview = await fetchInvitePreview(code);
+  const preview = await fetchInvitePreview(code, CARD_MS);
   const together = request.nextUrl.searchParams.get("k") === "volta";
   const { title } = inviteCopy(preview, together, locale);
   // Kept by the messaging app: always the full date.

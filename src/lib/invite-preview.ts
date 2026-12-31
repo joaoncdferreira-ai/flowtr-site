@@ -23,7 +23,6 @@ export type InvitePreview = {
 
 const DEFAULT_PREVIEW_URL =
   "https://europe-west1-flowtr-bfa58.cloudfunctions.net/invitePreview";
-const FETCH_TIMEOUT_MS = 2500;
 const DEFAULT_TIME_ZONE = "Europe/Lisbon";
 const KINDS: readonly InviteKind[] = ["target", "together", "friendly", "duel", "group", "other"];
 
@@ -42,19 +41,20 @@ function validTimeZone(tz: unknown): string {
 }
 
 /**
- * Fetches the invite's public preview. Never throws: any failure (timeout,
- * unknown code, malformed body) returns null and the page falls back to the
- * generic copy. `INVITE_PREVIEW_URL` overrides the endpoint for local tests.
+ * Fetches the invite's public preview, waiting `patience` ms at most
+ * (`patience.ts`). Never throws: any failure (timeout, unknown code, malformed
+ * body) returns null and the page falls back to the generic copy.
+ * `INVITE_PREVIEW_URL` overrides the endpoint for local tests.
  */
 export const fetchInvitePreview = cache(
-  async (code: string): Promise<InvitePreview | null> => {
+  async (code: string, patience: number): Promise<InvitePreview | null> => {
     if (!isValidInviteCode(code)) return null;
     const base = process.env.INVITE_PREVIEW_URL || DEFAULT_PREVIEW_URL;
     try {
       const url = `${base}${base.includes("?") ? "&" : "?"}code=${encodeURIComponent(code)}`;
       const res = await fetch(url, {
         next: { revalidate: 60 },
-        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+        signal: AbortSignal.timeout(patience),
       });
       if (res.status === 404) {
         // Known not to exist: say so, instead of guessing what it was.

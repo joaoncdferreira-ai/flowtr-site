@@ -12,6 +12,7 @@ import {
   readerLanguage,
 } from "@/lib/invite-i18n";
 import { fetchInvitePreview, isValidInviteCode } from "@/lib/invite-preview";
+import { patienceWith } from "@/lib/patience";
 import { OG_IMAGE, ogLocale } from "@/lib/seo";
 import { localeInfo, localePath } from "@/lib/site-i18n";
 import { APP_STORE_URL, GOOGLE_PLAY_URL } from "@/lib/store-links";
@@ -63,8 +64,9 @@ async function resolveInvite({ params, searchParams }: ChallengePageProps) {
   const { k, l } = await searchParams;
   const together = k === "volta";
   const validCode = isValidInviteCode(code);
-  const preview = validCode ? await fetchInvitePreview(code) : null;
   const requestHeaders = await headers();
+  const userAgent = requestHeaders.get("user-agent") ?? "";
+  const preview = validCode ? await fetchInvitePreview(code, patienceWith(userAgent)) : null;
   // The page depends on who opens it, so it is never stored: reading the
   // request makes Next answer with `private, no-store`.
   const locale = readerLanguage(requestHeaders.get("accept-language"));
@@ -77,7 +79,7 @@ async function resolveInvite({ params, searchParams }: ChallengePageProps) {
     preview,
     locale,
     cardLocale,
-    userAgent: requestHeaders.get("user-agent") ?? "",
+    userAgent,
   };
 }
 

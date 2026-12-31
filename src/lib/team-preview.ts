@@ -22,7 +22,6 @@ export type TeamPreview = {
 
 const DEFAULT_PREVIEW_URL =
   "https://europe-west1-flowtr-bfa58.cloudfunctions.net/teamInvitePreview";
-const FETCH_TIMEOUT_MS = 2500;
 
 /** Team codes: 6 characters, no 0/O/1/I/L. */
 export function normalizeTeamCode(raw: string): string | null {
@@ -31,17 +30,17 @@ export function normalizeTeamCode(raw: string): string | null {
 }
 
 /**
- * Fetches the team's public preview. Never throws: any failure returns null
- * and the page shows the generic copy. `TEAM_PREVIEW_URL` overrides the
- * endpoint for local tests.
+ * Fetches the team's public preview, waiting `patience` ms at most (`patience.ts`).
+ * Never throws: any failure returns null and the page shows the generic copy.
+ * `TEAM_PREVIEW_URL` overrides the endpoint for local tests.
  */
-export const fetchTeamPreview = cache(async (code: string): Promise<TeamPreview | null> => {
+export const fetchTeamPreview = cache(async (code: string, patience: number): Promise<TeamPreview | null> => {
   const base = process.env.TEAM_PREVIEW_URL || DEFAULT_PREVIEW_URL;
   try {
     const url = `${base}${base.includes("?") ? "&" : "?"}code=${encodeURIComponent(code)}`;
     const res = await fetch(url, {
       next: { revalidate: 60 },
-      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+      signal: AbortSignal.timeout(patience),
     });
     if (res.status === 404) return { name: "", kind: "club", memberCount: 0, monthRank: null, imageUrl: null, language: null, missing: true };
     if (!res.ok) return null;

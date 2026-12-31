@@ -13,6 +13,7 @@ import {
   teamFacts,
   teamTitle,
 } from "@/lib/invite-i18n";
+import { patienceWith } from "@/lib/patience";
 import { ogLocale } from "@/lib/seo";
 import { localeInfo, localePath } from "@/lib/site-i18n";
 import { APP_STORE_URL, GOOGLE_PLAY_URL } from "@/lib/store-links";
@@ -56,9 +57,10 @@ async function resolveTeam({ params, searchParams }: TeamPageProps) {
   const { r, l } = await searchParams;
   const inviter = typeof r === "string" && /^[A-Za-z0-9_-]{1,128}$/.test(r) ? r : null;
   const sender = typeof l === "string" && /^[A-Za-z]{2}([_-][A-Za-z]{2})?$/.test(l) ? l : null;
-  const preview = code ? await fetchTeamPreview(code) : null;
-  const picture = await fetchTeamPicture(preview?.imageUrl);
   const requestHeaders = await headers();
+  const userAgent = requestHeaders.get("user-agent") ?? "";
+  const preview = code ? await fetchTeamPreview(code, patienceWith(userAgent)) : null;
+  const picture = await fetchTeamPicture(preview?.imageUrl);
   // The page depends on who opens it, so it is never stored: reading the
   // request makes Next answer with `private, no-store`.
   const locale = readerLanguage(requestHeaders.get("accept-language"));
@@ -72,7 +74,7 @@ async function resolveTeam({ params, searchParams }: TeamPageProps) {
     picture,
     locale,
     cardLocale,
-    userAgent: requestHeaders.get("user-agent") ?? "",
+    userAgent,
   };
 }
 
