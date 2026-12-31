@@ -77,9 +77,9 @@ export const flowtrFacts: Record<RowKey, L> = {
     es: "iPhone y Android.",
   },
   activities: {
-    pt: "Corrida, caminhada e bicicleta no mesmo mapa. O modo é detetado pela velocidade média: a caminhar, 60% da área conta para o ranking global; de bicicleta, 50%.",
-    en: "Running, walking and cycling on the same map. The mode is detected from average speed: walking counts 60% of the area in the global ranking, cycling 50%.",
-    es: "Running, caminata y bicicleta en el mismo mapa. El modo se detecta por la velocidad media: caminando, el 60% del área cuenta para el ranking global; en bicicleta, el 50%.",
+    pt: "Corrida, caminhada e bicicleta no mesmo mapa. Escolhes a atividade antes de começar: a caminhar, 60% da área conta para o ranking global; de bicicleta, 50%.",
+    en: "Running, walking and cycling on the same map. You choose the activity before you start: walking counts 60% of the area in the global ranking, cycling 50%.",
+    es: "Running, caminata y bicicleta en el mismo mapa. Eliges la actividad antes de empezar: caminando, el 60% del área cuenta para el ranking global; en bicicleta, el 50%.",
   },
   where: {
     pt: "Mapa mundial. Em zonas de Lisboa há Sentinelas, rivais virtuais identificados como tal.",

@@ -250,7 +250,7 @@ export const siteCopy = {
         {
           question: "Posso jogar com amigos, a caminhar ou de bicicleta?",
           answer:
-            "Sim. Podes seguir amigos, ver o ranking de amigos e criar duelos ou desafios de grupo até 50 pessoas. O modo é detetado pela velocidade média: a correr, 100% da área conta para o ranking global; a caminhar, 60%; de bicicleta, 50%.",
+            "Sim. Podes seguir amigos, ver o ranking de amigos e criar duelos ou desafios de grupo até 50 pessoas. Escolhes a atividade antes de começar: a correr, 100% da área conta para o ranking global; a caminhar, 60%; de bicicleta, 50%.",
         },
         {
           question: "Tenho de deixar o ecrã ligado durante a corrida?",
@@ -535,7 +535,7 @@ export const siteCopy = {
         {
           question: "Can I play with friends, walking or cycling?",
           answer:
-            "Yes. You can follow friends, see a friends ranking and create duels or group challenges with up to 50 people. The mode is detected from your average speed: running counts 100% of the area in the global ranking, walking 60% and cycling 50%.",
+            "Yes. You can follow friends, see a friends ranking and create duels or group challenges with up to 50 people. You choose the activity before you start: running counts 100% of the area in the global ranking, walking 60% and cycling 50%.",
         },
         {
           question: "Do I need to keep the screen on during a run?",
@@ -820,7 +820,7 @@ export const siteCopy = {
         {
           question: "¿Puedo jugar con amigos, caminando o en bicicleta?",
           answer:
-            "Sí. Puedes seguir a amigos, ver el ranking de amigos y crear duelos o retos de grupo de hasta 50 personas. El modo se detecta por la velocidad media: corriendo, el 100% del área cuenta para el ranking global; caminando, el 60%; en bicicleta, el 50%.",
+            "Sí. Puedes seguir a amigos, ver el ranking de amigos y crear duelos o retos de grupo de hasta 50 personas. Eliges la actividad antes de empezar: corriendo, el 100% del área cuenta para el ranking global; caminando, el 60%; en bicicleta, el 50%.",
         },
         {
           question: "¿Tengo que dejar la pantalla encendida durante la carrera?",
